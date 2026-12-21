@@ -1,0 +1,15 @@
+{
+  "note": "Hashes of step images from the original home-PC run verify-repro1, InoTouchPad V1R8C01SPC0Beta + IT7070E 800x480 + itpeasy 0.7.9. Exact match is expected on the same software build; any mismatch requires human inspection of the new images, not an automatic success claim.",
+  "hashes": {
+    "initial.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_01_initial.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_02_click_write_123.png": "ec1341b615d049acff6434fe2405b3b0dd5621beb987cbd0674a8978b6aa10be",
+    "step_03_after_write_123.png": "ec1341b615d049acff6434fe2405b3b0dd5621beb987cbd0674a8978b6aa10be",
+    "step_04_click_reset_42.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_05_after_reset_42.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_06_click_toggle_run.png": "219faf02f23c6378087468e4bd50efbbbeed3b4bcbef4aa3e938ce4524d5e223",
+    "step_07_after_toggle_run.png": "219faf02f23c6378087468e4bd50efbbbeed3b4bcbef4aa3e938ce4524d5e223",
+    "step_08_click_toggle_run_again.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_09_after_toggle_run_again.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833"
+  }
+}

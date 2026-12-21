@@ -1,0 +1,379 @@
+{
+  "screens": [
+    {
+      "widgets": [
+        {
+          "type": "rect",
+          "name": "bg_header",
+          "x": 24,
+          "y": 20,
+          "width": 752,
+          "height": 70,
+          "bg_color": "#0B3A67",
+          "border_width": 0,
+          "border_radius": 12
+        },
+        {
+          "type": "rect",
+          "name": "card_setpoint",
+          "x": 24,
+          "y": 142,
+          "width": 360,
+          "height": 230,
+          "bg_color": "#FFFFFF",
+          "border_color": "#D6E2EF",
+          "border_width": 1,
+          "border_radius": 14
+        },
+        {
+          "type": "rect",
+          "name": "card_status",
+          "x": 408,
+          "y": 142,
+          "width": 368,
+          "height": 230,
+          "bg_color": "#FFFFFF",
+          "border_color": "#D6E2EF",
+          "border_width": 1,
+          "border_radius": 14
+        },
+        {
+          "type": "text",
+          "name": "lbl_title",
+          "x": 46,
+          "y": 32,
+          "width": 480,
+          "height": 40,
+          "text": "IT7070 AI-HMI 最小验证",
+          "font_size": 26,
+          "bold": true,
+          "color": "#FFFFFF",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "name": "lbl_badge",
+          "x": 614,
+          "y": 41,
+          "width": 140,
+          "height": 28,
+          "text": "MCP PoC",
+          "font_size": 12,
+          "bold": true,
+          "color": "#D6ECFF",
+          "bg_color": "#17538A",
+          "border_radius": 14,
+          "border_width": 0,
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "name": "lbl_subtitle",
+          "x": 32,
+          "y": 102,
+          "width": 720,
+          "height": 24,
+          "text": "统一模型 → InoTouchPad 原生工程 → 编译 / 模拟器回读",
+          "font_size": 14,
+          "color": "#475569",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "name": "lbl_setpoint_title",
+          "x": 44,
+          "y": 158,
+          "width": 320,
+          "height": 26,
+          "text": "内部变量 · 设定值",
+          "font_size": 16,
+          "bold": true,
+          "color": "#1E293B",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "name": "lbl_setpoint_meta",
+          "x": 44,
+          "y": 190,
+          "width": 320,
+          "height": 20,
+          "text": "INT16  ·  Demo_Setpoint  ·  初始值 42",
+          "font_size": 11,
+          "color": "#64748B",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "number_field",
+          "name": "num_setpoint",
+          "x": 44,
+          "y": 226,
+          "width": 230,
+          "height": 62,
+          "text": "42",
+          "decimals": 0,
+          "max_length": 5,
+          "align": "left",
+          "font_size": 30,
+          "bold": true,
+          "color": "#0B4F8A",
+          "bg_color": "#F5F9FE",
+          "border_color": "#C7D8EA",
+          "border_width": 1,
+          "border_radius": 8,
+          "tag": "Demo_Setpoint"
+        },
+        {
+          "type": "button",
+          "name": "btn_write_123",
+          "x": 44,
+          "y": 314,
+          "width": 188,
+          "height": 44,
+          "text": "写入 123",
+          "variant": "primary",
+          "font_size": 16,
+          "bold": true,
+          "border_radius": 8,
+          "events": [
+            {
+              "trigger": "press",
+              "actions": [
+                {
+                  "type": "set_value",
+                  "params": {
+                    "tag": "Demo_Setpoint",
+                    "value": 123
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "name": "btn_reset_42",
+          "x": 244,
+          "y": 314,
+          "width": 120,
+          "height": 44,
+          "text": "复位 42",
+          "variant": "default",
+          "font_size": 15,
+          "bold": true,
+          "border_radius": 8,
+          "events": [
+            {
+              "trigger": "press",
+              "actions": [
+                {
+                  "type": "set_value",
+                  "params": {
+                    "tag": "Demo_Setpoint",
+                    "value": 42
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "lbl_status_title",
+          "x": 432,
+          "y": 158,
+          "width": 320,
+          "height": 26,
+          "text": "运行状态 · 位变量",
+          "font_size": 16,
+          "bold": true,
+          "color": "#1E293B",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "name": "lbl_status_meta",
+          "x": 432,
+          "y": 190,
+          "width": 320,
+          "height": 20,
+          "text": "BIT  ·  Demo_Run  ·  初始值 TRUE",
+          "font_size": 11,
+          "color": "#64748B",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "bit_indicator",
+          "name": "ind_demo_run",
+          "x": 446,
+          "y": 228,
+          "width": 64,
+          "height": 64,
+          "tag": "Demo_Run"
+        },
+        {
+          "type": "text",
+          "name": "lbl_ind_name",
+          "x": 528,
+          "y": 232,
+          "width": 210,
+          "height": 24,
+          "text": "Demo_Run 状态灯",
+          "font_size": 16,
+          "bold": true,
+          "color": "#1E293B",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "name": "lbl_ind_hint",
+          "x": 528,
+          "y": 258,
+          "width": 230,
+          "height": 22,
+          "text": "点击右侧按钮切换，观察状态变化",
+          "font_size": 11,
+          "color": "#64748B",
+          "bg_color": "transparent",
+          "align": "left"
+        },
+        {
+          "type": "button",
+          "name": "btn_toggle_run",
+          "x": 432,
+          "y": 314,
+          "width": 200,
+          "height": 44,
+          "text": "切换 Demo_Run",
+          "variant": "success",
+          "font_size": 16,
+          "bold": true,
+          "border_radius": 8,
+          "events": [
+            {
+              "trigger": "press",
+              "actions": [
+                {
+                  "type": "invert_bit",
+                  "params": {
+                    "tag": "Demo_Run"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "lbl_footer",
+          "x": 32,
+          "y": 396,
+          "width": 740,
+          "height": 24,
+          "text": "由 MCP 生成 · itpeasy 0.7.9 · 仅内部变量，未连接 PLC   |   IT7070E · 800×480",
+          "font_size": 11,
+          "color": "#64748B",
+          "bg_color": "transparent",
+          "align": "left"
+        }
+      ],
+      "dsl_version": "1.0",
+      "project_name": "IT7070_PoC",
+      "screen_name": "画面_1",
+      "bg_color": "#EAF1F8",
+      "theme": "industrial_light_blue",
+      "canvas": {
+        "width": 800,
+        "height": 480
+      },
+      "screen_key": null,
+      "screen_id": 1,
+      "screen_kind": "normal",
+      "templates": [],
+      "title_enabled": false,
+      "show_template": null,
+      "title": null,
+      "z_max_value": 0,
+      "z_min_value": 0,
+      "is_modal": null,
+      "screen_animation": null,
+      "i18n_fonts_hex": null,
+      "device_canvas": null,
+      "screen_events": [],
+      "groups": []
+    }
+  ],
+  "dsl_version": "1.0",
+  "project_name": "IT7070_PoC",
+  "theme": "industrial_light_blue",
+  "canvas": {
+    "width": 800,
+    "height": 480
+  },
+  "start_screen": "画面_1",
+  "templates": [],
+  "popups": [],
+  "screen_in_screens": [],
+  "keyboards": [],
+  "device_type": 2,
+  "is_rotate": false,
+  "alarm_classes": [
+    {
+      "name": "Errors",
+      "display_name": "!",
+      "acknowledgment": true,
+      "c_color": "#ff0000",
+      "cd_color": "#ff0000",
+      "ca_color": "#000000",
+      "cda_color": "#000000",
+      "c_text": "C",
+      "d_text": "D",
+      "a_text": "A"
+    },
+    {
+      "name": "Warnings",
+      "display_name": "#",
+      "acknowledgment": false,
+      "c_color": "#ffff00",
+      "cd_color": "#ffff00",
+      "ca_color": null,
+      "cda_color": null,
+      "c_text": "C",
+      "d_text": "D",
+      "a_text": null
+    },
+    {
+      "name": "System",
+      "display_name": "$",
+      "acknowledgment": false,
+      "c_color": "#ff00ff",
+      "cd_color": "#000000",
+      "ca_color": null,
+      "cda_color": null,
+      "c_text": "C",
+      "d_text": "D",
+      "a_text": null
+    }
+  ],
+  "tags": [
+    {
+      "name": "Demo_Setpoint",
+      "data_type": "Int16",
+      "start_value": 42,
+      "comment": "MCP PoC：设定值，内部变量，无 PLC 连接"
+    },
+    {
+      "name": "Demo_Run",
+      "data_type": "Bit",
+      "start_value": true,
+      "comment": "MCP PoC：运行指示，内部变量，无 PLC 连接"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "version": "itpeasy 0.7.9 / InoTouchPad V1R8C01SPC0Beta / IT7070E 800x480",
+  "out_dir": "<home machine>/it7070-poc/work/IT7070_PoC_repro",
+  "project": "<home machine>/it7070-poc/work/IT7070_PoC_repro/IT7070_PoC.hmiproj",
+  "tools": 31,
+  "rebuild": {
+    "widgets_created": 18,
+    "events_created": 3,
+    "screens_created": 1
+  },
+  "patch": {
+    "dx": 800,
+    "dy": 480,
+    "widget_rows": 19
+  },
+  "compile": "compiled",
+  "simulator_status": "passed",
+  "reacted_count": 4,
+  "steps": [
+    {
+      "name": "initial",
+      "action": "capture",
+      "reacted": false,
+      "diff_ratio": 0,
+      "screenshot_path": "step_01_initial.png"
+    },
+    {
+      "name": "click_write_123",
+      "action": "click",
+      "reacted": true,
+      "diff_ratio": 0.0005324114592449968,
+      "screenshot_path": "step_02_click_write_123.png"
+    },
+    {
+      "name": "after_write_123",
+      "action": "capture",
+      "reacted": false,
+      "diff_ratio": 0,
+      "screenshot_path": "step_03_after_write_123.png"
+    },
+    {
+      "name": "click_reset_42",
+      "action": "click",
+      "reacted": true,
+      "diff_ratio": 0.0005324114592449968,
+      "screenshot_path": "step_04_click_reset_42.png"
+    },
+    {
+      "name": "after_reset_42",
+      "action": "capture",
+      "reacted": false,
+      "diff_ratio": 0,
+      "screenshot_path": "step_05_after_reset_42.png"
+    },
+    {
+      "name": "click_toggle_run",
+      "action": "click",
+      "reacted": true,
+      "diff_ratio": 0.00031482778069510085,
+      "screenshot_path": "step_06_click_toggle_run.png"
+    },
+    {
+      "name": "after_toggle_run",
+      "action": "capture",
+      "reacted": false,
+      "diff_ratio": 0,
+      "screenshot_path": "step_07_after_toggle_run.png"
+    },
+    {
+      "name": "click_toggle_run_again",
+      "action": "click",
+      "reacted": true,
+      "diff_ratio": 0.00031482778069510085,
+      "screenshot_path": "step_08_click_toggle_run_again.png"
+    },
+    {
+      "name": "after_toggle_run_again",
+      "action": "capture",
+      "reacted": false,
+      "diff_ratio": 0,
+      "screenshot_path": "step_09_after_toggle_run_again.png"
+    }
+  ],
+  "hashes": {
+    "initial.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_01_initial.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_02_click_write_123.png": "ec1341b615d049acff6434fe2405b3b0dd5621beb987cbd0674a8978b6aa10be",
+    "step_03_after_write_123.png": "ec1341b615d049acff6434fe2405b3b0dd5621beb987cbd0674a8978b6aa10be",
+    "step_04_click_reset_42.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_05_after_reset_42.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_06_click_toggle_run.png": "219faf02f23c6378087468e4bd50efbbbeed3b4bcbef4aa3e938ce4524d5e223",
+    "step_07_after_toggle_run.png": "219faf02f23c6378087468e4bd50efbbbeed3b4bcbef4aa3e938ce4524d5e223",
+    "step_08_click_toggle_run_again.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833",
+    "step_09_after_toggle_run_again.png": "86a781178de176b7c33ad9c3576ac99dc28cd4426ba875aba421de9d92b0a833"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "exe": "C:\\Inovance Control\\InoProShop\\CODESYS\\Common\\InoProShop.exe",
+  "profile": "InoProShop(V1.9.1.6)",
+  "job_root": "<INO_MCP_ROOT>\\_jobs",
+  "timeout_sec": 600,
+  "task_defaults": {
+    "ETHERCAT": {
+      "interval": "t#2ms"
+    },
+    "ETHERCAT_C": {
+      "interval": "t#2ms"
+    },
+    "MainTask": {
+      "interval": "t#20ms"
+    }
+  },
+  "default_template": "<INO_MCP_ROOT>\\templates\\AC703\\AC703.project",
+  "templates": {
+    "ac703-st": {
+      "path": "<INO_MCP_ROOT>\\templates\\AC703\\AC703.project",
+      "plc": "AC703",
+      "language": "ST",
+      "task": "MainTask 4ms",
+      "device_id": "4102 / 10f4 0818 / 3.5.11.51",
+      "note": "最小可编译 ST 工程：AC703 + PLC_PRG + MainTask。已验证 0 错误 1 警告（CmpLog 提示，与 AC702 基线相同）。"
+    },
+    "am521-st": {
+      "path": "<INO_MCP_ROOT>\\templates\\AM521\\AM521.project",
+      "plc": "AM521",
+      "language": "ST",
+      "task": "MainTask 4ms",
+      "device_id": "4102 / 10f4 0051 / 3.5.11.50",
+      "note": "最小可编译 ST 工程：AM521-0808TN（Inovance Soft-PLC）+ PLC_PRG + MainTask。已验证 0 错误 1 警告。"
+    },
+    "frame-30": {
+      "path": "<INO_MCP_ROOT>\\templates\\FRAME30\\FRAME30.project",
+      "plc": "AC703",
+      "language": "ST",
+      "task": "MainTask 4ms",
+      "note": "带框架模板：UM/EM/CM 分层 + 30 工位骨架 + 轴配置表(ST_AxisCfg/GVL_Axis/POU109_AxisCfg)，ino_frame 生成，0 错误 1 警告。"
+    }
+  },
+  "allow_eval": true,
+  "mode": "persistent",
+  "ready_timeout_sec": 180,
+  "command_timeout_sec": 600,
+  "fallback_headless": true,
+  "persist_root": ""
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+work/
+itpeasy-data/
+mcp-config.local.json
+artifacts/verify-*/
+selftest.json
+build_gate_state.json
+_jobs/
+*.last.txt

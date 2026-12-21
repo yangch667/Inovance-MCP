@@ -1,0 +1,58 @@
+{
+ "id": "program-v1",
+ "version": "1.0.0",
+ "built": "2026-11-13",
+ "source": "DEMO01_Work.project（ST 新路径整编，见 程序固定模板_v1.md）",
+ "objects": "objects.json",
+ "folders": {
+  "gvl": "01_Variables",
+  "dut": "01_Variables",
+  "program": "03_FC",
+  "fb": "02_FB",
+  "fc": "03_FC"
+ },
+ "counts": {
+  "base": 29,
+  "station_objects": 2
+ },
+ "tasks": [
+  {
+   "name": "ETHERCAT",
+   "members": [
+    "POU106_FirstScan",
+    "POU104_Estop",
+    "POU110_CyCfg",
+    "POU100_SystemState",
+    "POU107_AxisCtrl",
+    "POU101_Manual",
+    "POU108_CyControl",
+    "POU109_CyStates",
+    "POU102_Init",
+    "POU103_Auto",
+    "$STATIONS"
+   ]
+  },
+  {
+   "name": "MainTask",
+   "replace": true,
+   "members": [
+    "POU105_Alarm",
+    "POU118_PCRead"
+   ]
+  }
+ ],
+ "station_template": {
+  "gvl": {
+   "name": "GVL_EM01",
+   "kind": "gvl",
+   "declaration": "(* DEMO-TEC GVL_EM01 | Version 1.1.0 | 2026-11-13 | 程序固定模板 v1：工位层，ST 实现 *)\nVAR_GLOBAL\n    xEmStart    : BOOL;   (* 工位启动按钮（工位内取上升沿） *)\n    xEmReset    : BOOL;   (* 工位复位按钮（工位内取上升沿） *)\n    diStep      : DINT;   (* 当前步号镜像，供 HMI 显示与排障 *)\n    xEmReady    : BOOL;   (* 本节拍允许动作（= g_axReady[工位号]） *)\n    xAutomating : BOOL;   (* 工位自动中（HMI 指示灯） *)\nEND_VAR"
+  },
+  "prg": {
+   "name": "EM01_Select",
+   "kind": "pou",
+   "pou_type": "Program",
+   "declaration": "(* DEMO-TEC EM01_Select | Version 1.1.0 | 2026-11-13 | 程序固定模板 v1：工位层，ST 实现 *)\nPROGRAM EM01_Select\nVAR CONSTANT\n    c_diEmNo : INT := 1;   (* 工位号：复制本程序时只改这一处 + 对象名 + GVL 名 *)\nEND_VAR\nVAR\n    rtStart : R_TRIG;\n    rtReset : R_TRIG;\n    tonAct  : TON;         (* 动作占位：M3 接轴/气缸到位判定后删除 *)\nEND_VAR",
+   "implementation": "(* 1 号工位示范：选线器，1 轴 0 气缸。\n   规矩：正文只经 c_diEmNo 访问共享数组，出现别的工位号即为越界。\n   步号按千位分段：0 空闲 / 1000 启动准备 / 2000 动作 / 2500 循环判定 / 2600 收尾 / 10000 特殊等待。 *)\n\nrtStart(CLK := GVL_EM01.xEmStart);\nrtReset(CLK := GVL_EM01.xEmReset);\n\nGVL_EM01.xEmReady := g_axReady[c_diEmNo];\nGVL_EM01.diStep   := g_diEMAutoStep[c_diEmNo];\n\n(* 动作等待：空跑直接放行；实机在这里换成轴到位 / 气缸 xAtWork 判定 *)\ntonAct(IN := (g_diEMAutoStep[c_diEmNo] = 2000)\n             AND GVL_EM01.xEmReady\n             AND NOT g_xIsDryAll,\n       PT := T#300MS);\n\nIF rtReset.Q THEN\n    g_diEMAutoStep[c_diEmNo] := 0;\n    g_xActCmd[c_diEmNo, 0] := FALSE;\n    GVL_EM01.xAutomating := FALSE;\nEND_IF\n\nCASE g_diEMAutoStep[c_diEmNo] OF\n    0:  (* 空闲：等闸门 + 启动沿 *)\n        GVL_EM01.xAutomating := FALSE;\n        IF GVL_EM01.xEmReady AND_THEN rtStart.Q THEN\n            GVL_EM01.xAutomating := TRUE;\n            g_diEMAutoStep[c_diEmNo] := 1000;\n        END_IF\n\n    1000: (* 启动准备：清本工位残留命令，等条件就绪 *)\n        IF GVL_EM01.xEmReady THEN\n            g_xActCmd[c_diEmNo, 0] := FALSE;\n            g_diEMAutoStep[c_diEmNo] := 2000;\n        END_IF\n\n    2000: (* 动作步：下发命令；空跑只走步序不动机构 *)\n        IF GVL_EM01.xEmReady THEN\n            IF NOT g_xIsDryAll THEN\n                g_xActCmd[c_diEmNo, 0] := TRUE;   (* 0 号槽：本工位动作请求 *)\n            END_IF\n            IF g_xIsDryAll OR tonAct.Q THEN\n                g_diEMAutoStep[c_diEmNo] := 2500;\n            END_IF\n        END_IF\n\n    2500: (* 循环判定：空跑没有命令位，按空跑放行；实机等本工位命令被下游确认 *)\n        IF GVL_EM01.xEmReady THEN\n            IF g_xIsDryAll OR g_xActCmd[c_diEmNo, 0] THEN\n                g_diEMAutoStep[c_diEmNo] := 2600;\n            END_IF\n        END_IF\n\n    2600: (* 收尾：清命令后回空闲 *)\n        IF GVL_EM01.xEmReady THEN\n            g_xActCmd[c_diEmNo, 0] := FALSE;\n            g_diEMAutoStep[c_diEmNo] := 0;\n        END_IF\n\n    10000: (* 特殊等待：排料 / 补线 / 故障恢复，进出都要显式写回 0 或 1000 *)\n        IF GVL_EM01.xEmReady THEN\n            g_diEMAutoStep[c_diEmNo] := 0;\n        END_IF\n\nELSE\n    g_diEMAutoStep[c_diEmNo] := 0;   (* 未知步号回空闲，避免卡在没人处理的分支 *)\nEND_CASE"
+  }
+ }
+}
